@@ -1,26 +1,15 @@
-class Bookmark:
-    def __init__(self, title, url):
-        self.title = title
-        self.url = url
-
-    def __repr__(self):
-        return f"Bookmark(title={self.title}, url={self.url})"
+from typing import List, Dict
 
 class BookmarkManager:
     def __init__(self):
-        self.bookmarks = []
+        self.bookmarks: List[Dict[str, str]] = []
 
-    def add_bookmark(self, bookmark):
+    def add_bookmark(self, title: str, url: str) -> None:
+        bookmark = {
+            'title': title,
+            'url': url
+        }
         self.bookmarks.append(bookmark)
 
-    def remove_bookmark(self, title):
-        self.bookmarks = [b for b in self.bookmarks if b.title != title]
-
-    def find_bookmark(self, title):
-        for bookmark in self.bookmarks:
-            if bookmark.title == title:
-                return bookmark
-        return None
-
-    def __repr__(self):
-        return f"BookmarkManager(bookmarks={self.bookmarks})"
+    def get_bookmarks(self) -> List[Dict[str, str]]:
+        return self.bookmarks
