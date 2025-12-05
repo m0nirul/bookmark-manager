@@ -1,1 +1,1 @@
-# bookmark_manager package initializer
+from .bookmark import Bookmark
