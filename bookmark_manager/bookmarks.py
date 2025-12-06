@@ -1,22 +1,22 @@
-from typing import List, Dict, Optional
-
-from bookmark_manager.bookmark import Bookmark
+from .bookmark import Bookmark
 
 class Bookmarks:
     def __init__(self):
-        self._bookmarks: List[Bookmark] = []
+        self._bookmarks = []
 
-    def add_bookmark(self, bookmark: Bookmark) -> None:
-        if self._is_valid_bookmark(bookmark):
-            self._bookmarks.append(bookmark)
-        else:
-            raise ValueError("Invalid bookmark")
+    def add_bookmark(self, bookmark: Bookmark):
+        self._bookmarks.append(bookmark)
 
-    def _is_valid_bookmark(self, bookmark: Bookmark) -> bool:
-        return bool(bookmark.name and bookmark.url)
+    def delete_bookmark(self, index: int):
+        if 0 <= index < len(self._bookmarks):
+            del self._bookmarks[index]
 
-    def get_all_bookmarks(self) -> List[Bookmark]:
+    def edit_bookmark(self, index: int, bookmark: Bookmark):
+        if 0 <= index < len(self._bookmarks):
+            self._bookmarks[index] = bookmark
+
+    def get_bookmarks(self):
         return self._bookmarks
 
-    def search_bookmarks(self, query: str) -> List[Bookmark]:
-        return [bookmark for bookmark in self._bookmarks if query.lower() in bookmark.name.lower() or query.lower() in bookmark.url.lower()]
+    def search_bookmarks(self, query: str):
+        return [bookmark for bookmark in self._bookmarks if query.lower() in bookmark.title.lower() or query.lower() in bookmark.url.lower()]
