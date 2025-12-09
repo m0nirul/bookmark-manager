@@ -1,22 +1,25 @@
-from .bookmark import Bookmark
+from bookmark_manager.bookmark import Bookmark
 
 class Bookmarks:
     def __init__(self):
-        self._bookmarks = []
+        self.bookmarks = []
 
     def add_bookmark(self, bookmark: Bookmark):
-        self._bookmarks.append(bookmark)
+        self.bookmarks.append(bookmark)
+
+    def edit_bookmark(self, index: int, new_bookmark: Bookmark):
+        if 0 <= index < len(self.bookmarks):
+            self.bookmarks[index] = new_bookmark
 
     def delete_bookmark(self, index: int):
-        if 0 <= index < len(self._bookmarks):
-            del self._bookmarks[index]
+        if 0 <= index < len(self.bookmarks):
+            del self.bookmarks[index]
 
-    def edit_bookmark(self, index: int, bookmark: Bookmark):
-        if 0 <= index < len(self._bookmarks):
-            self._bookmarks[index] = bookmark
+    def search_bookmarks(self, query: str) -> list:
+        query_lower = query.lower()
+        return [bookmark for bookmark in self.bookmarks if query_lower in bookmark.name.lower() or query_lower in bookmark.url.lower()]
 
-    def get_bookmarks(self):
-        return self._bookmarks
-
-    def search_bookmarks(self, query: str):
-        return [bookmark for bookmark in self._bookmarks if query.lower() in bookmark.title.lower() or query.lower() in bookmark.url.lower()]
+    def export_bookmarks(self, file_path: str):
+        with open(file_path, 'w') as file:
+            for bookmark in self.bookmarks:
+                file.write(f'{bookmark.name},{bookmark.url}\n')
