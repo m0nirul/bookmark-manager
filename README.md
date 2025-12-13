@@ -1,33 +1,46 @@
 # Bookmark Manager
 
-A simple command-line tool for managing bookmarks, helping users organize and retrieve web bookmarks efficiently.
+A simple command-line tool for managing bookmarks.
+
+## Features
+- Add, edit, and delete bookmarks
+- Search and filter bookmarks
+- Export bookmarks to a file
 
 ## Installation
 
-Create a virtual environment and install dependencies:
-
-	python -m venv venv
-	venv\Scripts\activate
-	pip install -r requirements.txt
+```bash
+pip install .
+```
 
 ## Usage
 
-Add a bookmark:
+### Adding a Bookmark
 
-	python main.py add "Bookmark Name" "http://example.com"
+```bash
+bookmark-manager add --url https://example.com --title 'Example Website'
+```
 
-Edit a bookmark:
+### Editing a Bookmark
 
-	python main.py edit 1 "New Bookmark Name" "http://new-example.com"
+```bash
+bookmark-manager edit --id 1 --title 'New Title'
+```
 
-Delete a bookmark:
+### Deleting a Bookmark
 
-	python main.py delete 1
+```bash
+bookmark-manager delete --id 1
+```
 
-Search bookmarks:
+### Searching Bookmarks
 
-	python main.py search "keyword"
+```bash
+bookmark-manager search --query 'example'
+```
 
-Export bookmarks:
+### Exporting Bookmarks
 
-	python main.py export bookmarks.txt
+```bash
+bookmark-manager export --file bookmarks.json
+```
