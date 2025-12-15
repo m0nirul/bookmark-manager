@@ -1,23 +1,17 @@
-import re
+from typing import List
 
 from bookmark_manager.bookmark import Bookmark
 
+
 class Search:
-    def __init__(self, bookmarks: list[Bookmark]):
+    def __init__(self, bookmarks: List[Bookmark]):
         self.bookmarks = bookmarks
 
-    def search(self, query: str) -> list[Bookmark]:
-        query = query.lower()
-        results = []
-        for bookmark in self.bookmarks:
-            if query in bookmark.title.lower() or query in bookmark.url.lower():
-                results.append(bookmark)
-        return results
+    def search_by_title(self, title: str) -> List[Bookmark]:
+        return [bookmark for bookmark in self.bookmarks if title.lower() in bookmark.title.lower()]
 
-    def filter(self, tag: str) -> list[Bookmark]:
-        tag = tag.lower()
-        results = []
-        for bookmark in self.bookmarks:
-            if tag in [t.lower() for t in bookmark.tags]:
-                results.append(bookmark)
-        return results
+    def search_by_url(self, url: str) -> List[Bookmark]:
+        return [bookmark for bookmark in self.bookmarks if url in bookmark.url]
+
+    def search_by_tags(self, tags: List[str]) -> List[Bookmark]:
+        return [bookmark for bookmark in self.bookmarks if any(tag in bookmark.tags for tag in tags)]
