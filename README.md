@@ -18,7 +18,7 @@ pip install .
 ### Adding a Bookmark
 
 ```bash
-bookmark-manager add --url https://example.com --title 'Example Website'
+bookmark-manager add --url 'https://example.com' --title 'Example'
 ```
 
 ### Editing a Bookmark
