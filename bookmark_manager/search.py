@@ -1,17 +1,21 @@
-from typing import List
-
+import re
 from bookmark_manager.bookmark import Bookmark
 
 
 class Search:
-    def __init__(self, bookmarks: List[Bookmark]):
+    def __init__(self, bookmarks):
         self.bookmarks = bookmarks
 
-    def search_by_title(self, title: str) -> List[Bookmark]:
-        return [bookmark for bookmark in self.bookmarks if title.lower() in bookmark.title.lower()]
+    def search_by_title(self, query):
+        """Search bookmarks by title using a case-insensitive regex search."""
+        pattern = re.compile(re.escape(query), re.IGNORECASE)
+        return [bookmark for bookmark in self.bookmarks if pattern.search(bookmark.title)]
 
-    def search_by_url(self, url: str) -> List[Bookmark]:
-        return [bookmark for bookmark in self.bookmarks if url in bookmark.url]
+    def search_by_url(self, query):
+        """Search bookmarks by URL using a case-insensitive regex search."""
+        pattern = re.compile(re.escape(query), re.IGNORECASE)
+        return [bookmark for bookmark in self.bookmarks if pattern.search(bookmark.url)]
 
-    def search_by_tags(self, tags: List[str]) -> List[Bookmark]:
-        return [bookmark for bookmark in self.bookmarks if any(tag in bookmark.tags for tag in tags)]
+    def filter_by_tag(self, tag):
+        """Filter bookmarks by tag."""
+        return [bookmark for bookmark in self.bookmarks if tag in bookmark.tags]
